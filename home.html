@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Fadin - Professional Barbershop</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-color: #d4af37; /* Gold accent */
+            --text-light: #f4f4f4;
+            --text-dark: #333;
+            --bg-light: #f9f9f9;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-color); }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1353&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover { background-color: #b3922d; }
+        
+        /* WhatsApp Button Style */
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 100%;
+        }
+        .btn-whatsapp:hover { background-color: #1eab52; }
+
+        /* Pricing Section */
+        .section {
+            padding: 4rem 5%;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .price-list {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        .price-item:last-child { border-bottom: none; }
+        
+        .price-name { font-weight: bold; font-size: 1.1rem; }
+        .price-cost { color: var(--accent-color); font-weight: bold; font-size: 1.1rem; }
+        
+        .surcharge-notice {
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            color: #d9534f;
+            font-weight: bold;
+        }
+
+        /* --- NEW BOOKING WIDGET STYLES --- */
+        .booking-widget {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Steps */
+        .booking-header {
+            display: flex;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            text-align: center;
+        }
+        .booking-step {
+            flex: 1;
+            opacity: 0.5;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+        .booking-step.active { opacity: 1; color: var(--accent-color); }
+
+        /* Step 1 & 2 Container */
+        .booking-main { display: flex; flex-wrap: wrap; }
+        .booking-col-left {
+            flex: 1 1 40%; padding: 2rem;
+            background: var(--bg-light); border-right: 1px solid #eee;
+        }
+        .booking-col-right { flex: 1 1 60%; padding: 2rem; background: #fff; }
+
+        /* Form Elements in Widget */
+        .form-group { margin-bottom: 1.5rem; }
+        .booking-widget label { display: block; margin-bottom: 0.5rem; color: var(--text-dark); font-weight: bold; font-size: 0.9rem; }
+        .booking-widget select, .booking-widget input, .booking-widget textarea {
+            width: 100%; background: #fff; border: 1px solid #ccc; color: var(--text-dark); padding: 12px; border-radius: 4px;
+        }
+        .booking-widget select:focus, .booking-widget input:focus {
+            border-color: var(--accent-color); outline: none;
+        }
+
+        /* Calendar Styles */
+        .calendar-header {
+            text-align: center; font-weight: bold; margin-bottom: 1.5rem;
+            color: var(--text-dark); font-size: 1.2rem;
+        }
+        .calendar-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center;
+        }
+        .calendar-day-label { font-weight: bold; color: #888; font-size: 0.8rem; padding-bottom: 10px; }
+        .calendar-date {
+            padding: 10px; cursor: pointer; border-radius: 50%; transition: all 0.2s; color: var(--text-dark);
+        }
+        .calendar-date:hover { background-color: #f0f0f0; }
+        .calendar-date.active { background-color: var(--accent-color); color: #000; font-weight: bold; }
+        .calendar-date.disabled { color: #ccc; cursor: not-allowed; pointer-events: none; }
+
+        /* Time Slots */
+        .time-slots-container {
+            margin-top: 2rem; border-top: 1px solid #eee; padding-top: 2rem; display: none; /* Hidden by default */
+        }
+        .time-slots-title {
+            text-align: center; font-weight: bold; color: var(--text-dark); margin-bottom: 1rem;
+        }
+        .time-slots-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px;
+        }
+        .time-slot {
+            padding: 10px; border: 1px solid #ccc; text-align: center; border-radius: 4px;
+            cursor: pointer; transition: all 0.2s; color: var(--text-dark); font-size: 0.9rem;
+        }
+        .time-slot:hover { border-color: var(--accent-color); background: #fffcf0; }
+
+        /* Step 3: Details Form */
+        .details-form-container { padding: 2rem; background: #fff; display: none; /* Hidden by default */ }
+        .booking-summary {
+            background: var(--bg-light); padding: 1.5rem; border-radius: 8px;
+            margin-bottom: 2rem; border-left: 4px solid var(--accent-color);
+        }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 0.5rem; color: var(--text-dark); }
+        .summary-label { font-weight: bold; }
+        .form-row { display: flex; gap: 20px; }
+        .form-row .form-group { flex: 1; }
+
+        /* Contact & Map */
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1000px; margin: 0 auto;
+        }
+        .contact-info { display: flex; flex-direction: column; justify-content: center; }
+        .contact-item { margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .contact-item strong { color: var(--accent-color); }
+        
+        .map-container { height: 350px; width: 100%; border: 2px solid var(--accent-color); }
+        iframe { width: 100%; height: 100%; border: 0; }
+
+        footer {
+            background: #000; text-align: center; padding: 2rem; margin-top: 2rem; font-size: 0.9rem; color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .booking-main { flex-direction: column; }
+            .booking-col-left, .booking-col-right { flex: auto; border-right: none; }
+            .form-row { flex-direction: column; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Daily<span>Fadin</span></div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#booking">Book Now</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Sharp Looks.<br>Daily Fadin.</h1>
+        <p>Professional cuts, fades, and styles in Paramaribo.</p>
+        <a href="#booking" class="btn">Book Appointment</a>
+    </header>
+
+    <section id="services" class="section bg-light">
+        <h2 class="section-title">Price List</h2>
+        <div class="price-list">
+            <div class="price-item">
+                <span class="price-name">Regular Cut</span>
+                <span class="price-cost">SRD 300,-</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Regular Cut + Baard</span>
+                <span class="price-cost">SRD 350,-</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Children's Haircut</span>
+                <span class="price-cost">SRD 225,-</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Line Ups</span>
+                <span class="price-cost">SRD 125,-</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Designs</span>
+                <span class="price-cost">SRD 25,-</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Blonderen (Geheel)</span>
+                <span class="price-cost">Vanaf SRD 750,-</span>
+            </div>
+            <div class="price-item">
+                <span class="price-name">Highlights</span>
+                <span class="price-cost">Vanaf SRD 750,-</span>
+            </div>
+
+            <div class="surcharge-notice">
+                * Op Zondagen/Feestdagen +SRD 100,-
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="section">
+        <h2 class="section-title" style="color: #fff;">Book Appointment</h2>
+
+        <div class="booking-widget">
+            <div class="booking-header">
+                <div class="booking-step active" id="step1-ind">1. Service & Date</div>
+                <div class="booking-step" id="step2-ind">2. Your Details</div>
+            </div>
+
+            <div class="booking-main" id="booking-step-1">
+                <div class="booking-col-left">
+                    <div class="form-group">
+                        <label for="widgetService">Select Service *</label>
+                        <select id="widgetService">
+                            <option value="Regular Cut">Regular Cut - SRD 300</option>
+                            <option value="Cut + Beard">Regular Cut + Baard - SRD 350</option>
+                            <option value="Child Cut">Children's Haircut - SRD 225</option>
+                            <option value="Line Ups">Line Ups - SRD 125</option>
+                            <option value="Designs">Designs - SRD 25</option>
+                            <option value="Coloring">Blonderen/Highlights - Vanaf SRD 750</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Barber (Optional)</label>
+                        <select disabled style="background: #eee; cursor: not-allowed; color: #999;">
+                            <option>Any Available Barber</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="booking-col-right">
+                    <div class="calendar-header">February 2026</div>
+                    <div class="calendar-grid">
+                        <div class="calendar-day-label">M</div><div class="calendar-day-label">D</div><div class="calendar-day-label">W</div><div class="calendar-day-label">D</div><div class="calendar-day-label">V</div><div class="calendar-day-label">Z</div><div class="calendar-day-label">Z</div>
+                        
+                        <div class="calendar-date disabled"></div><div class="calendar-date disabled"></div><div class="calendar-date disabled"></div><div class="calendar-date disabled"></div><div class="calendar-date disabled"></div><div class="calendar-date disabled"></div>
+                        <div class="calendar-date" onclick="selectDate(this, '2026-02-01')">1</div>
+                        <div class="calendar-date" onclick="selectDate(this, '2026-02-02')">2</div><div class="calendar-date" onclick="selectDate(this, '2026-02-03')">3</div><div class="calendar-date" onclick="selectDate(this, '2026-02-04')">4</div><div class="calendar-date" onclick="selectDate(this, '2026-02-05')">5</div><div class="calendar-date" onclick="selectDate(this, '2026-02-06')">6</div><div class="calendar-date" onclick="selectDate(this, '2026-02-07')">7</div><div class="calendar-date" onclick="selectDate(this, '2026-02-08')">8</div>
+                        <div class="calendar-date" onclick="selectDate(this, '2026-02-09')">9</div><div class="calendar-date" onclick="selectDate(this, '2026-02-10')">10</div><div class="calendar-date" onclick="selectDate(this, '2026-02-11')">11</div><div class="calendar-date" onclick="selectDate(this, '2026-02-12')">12</div><div class="calendar-date" onclick="selectDate(this, '2026-02-13')">13</div><div class="calendar-date" onclick="selectDate(this, '2026-02-14')">14</div><div class="calendar-date" onclick="selectDate(this, '2026-02-15')">15</div>
+                        <div class="calendar-date" onclick="selectDate(this, '2026-02-16')">16</div><div class="calendar-date" onclick="selectDate(this, '2026-02-17')">17</div><div class="calendar-date" onclick="selectDate(this, '2026-02-18')">18</div><div class="calendar-date" onclick="selectDate(this, '2026-02-19')">19</div><div class="calendar-date" onclick="selectDate(this, '2026-02-20')">20</div><div class="calendar-date" onclick="selectDate(this, '2026-02-21')">21</div><div class="calendar-date" onclick="selectDate(this, '2026-02-22')">22</div>
+                    </div>
+
+                    <div class="time-slots-container" id="time-slots">
+                        <div class="time-slots-title">Available Times for <span id="selected-date-display"></span></div>
+                        <div class="time-slots-grid">
+                            <div class="time-slot" onclick="selectTime('10:00')">10:00</div><div class="time-slot" onclick="selectTime('10:30')">10:30</div><div class="time-slot" onclick="selectTime('11:00')">11:00</div><div class="time-slot" onclick="selectTime('11:30')">11:30</div>
+                            <div class="time-slot" onclick="selectTime('13:00')">13:00</div><div class="time-slot" onclick="selectTime('13:30')">13:30</div><div class="time-slot" onclick="selectTime('14:00')">14:00</div><div class="time-slot" onclick="selectTime('14:30')">14:30</div>
+                            <div class="time-slot" onclick="selectTime('16:00')">16:00</div><div class="time-slot" onclick="selectTime('16:30')">16:30</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="details-form-container" id="booking-step-2">
+                <div class="booking-summary">
+                    <h3 style="color: var(--text-dark); margin-bottom: 1rem;">Booking Summary</h3>
+                    <div class="summary-item"><span class="summary-label">Service:</span><span id="summary-service"></span></div>
+                    <div class="summary-item"><span class="summary-label">Date:</span><span id="summary-date"></span></div>
+                    <div class="summary-item"><span class="summary-label">Time:</span><span id="summary-time"></span></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group"><label>First Name *</label><input type="text" id="firstName" placeholder="e.g. John" required></div>
+                    <div class="form-group"><label>Last Name *</label><input type="text" id="lastName" placeholder="e.g. Doe" required></div>
+                </div>
+                <div class="form-group"><label>Phone Number *</label><input type="tel" id="phone" placeholder="000-0000" required></div>
+                <div class="form-group"><label>Notes (Optional)</label><textarea id="notes" rows="2" placeholder="Any special requests?"></textarea></div>
+
+                <div style="display: flex; gap: 10px; margin-top: 2rem;">
+                     <button onclick="goBackToStep1()" class="btn" style="background:#ccc; color:#333; flex:1;">Back</button>
+                     <button onclick="finishBooking()" class="btn btn-whatsapp" style="flex:2;">Confirm & Send via WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-light">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Address:</strong><br>
+                    Kasanwidjojostraat 19<br>
+                    Paramaribo, Suriname
+                </div>
+                <div class="contact-item">
+                    <strong>Phone:</strong><br>
+                    <a href="https://wa.me/5978535907" style="color:var(--text-dark);">+597 8535907</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Hours:</strong><br>
+                    Open Daily<br>
+                    <small>(Sundays & Holidays +SRD 100)</small>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    loading="lazy" 
+                    allowfullscreen 
+                    src="https://maps.google.com/maps?q=Kasanwidjojostraat+19,+Paramaribo&output=embed">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Daily Fadin Barbershop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let selectedDateStr = "";
+        let selectedTimeStr = "";
+
+        // 1. User clicks a date on the calendar
+        function selectDate(element, dateStr) {
+            // Highlight selected date
+            document.querySelectorAll('.calendar-date').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            // Store date and show it
+            selectedDateStr = dateStr;
+            const dateObj = new Date(dateStr);
+            document.getElementById('selected-date-display').textContent = dateObj.toLocaleDateString();
+
+            // Show time slots
+            document.getElementById('time-slots').style.display = 'block';
+        }
+
+        // 2. User clicks a time slot
+        function selectTime(timeStr) {
+            selectedTimeStr = timeStr;
+
+            // Update summary details for Step 2
+            const serviceSelect = document.getElementById('widgetService');
+            document.getElementById('summary-service').textContent = serviceSelect.options[serviceSelect.selectedIndex].text;
+            
+            const dateObj = new Date(selectedDateStr);
+            document.getElementById('summary-date').textContent = dateObj.toLocaleDateString();
+            document.getElementById('summary-time').textContent = timeStr;
+
+            // Switch to Step 2 view
+            document.getElementById('booking-step-1').style.display = 'none';
+            document.getElementById('booking-step-2').style.display = 'block';
+            document.getElementById('step1-ind').classList.remove('active');
+            document.getElementById('step2-ind').classList.add('active');
+            
+            // Scroll to the top of the booking section
+            document.getElementById('booking').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Go back function
+        function goBackToStep1() {
+            document.getElementById('booking-step-1').style.display = 'flex';
+            document.getElementById('booking-step-2').style.display = 'none';
+            document.getElementById('step1-ind').classList.add('active');
+            document.getElementById('step2-ind').classList.remove('active');
+        }
+
+        // 3. User confirms booking -> Send to WhatsApp
+        function finishBooking() {
+            const fName = document.getElementById("firstName").value;
+            const lName = document.getElementById("lastName").value;
+            const phone = document.getElementById("phone").value;
+            const notes = document.getElementById("notes").value;
+            const serviceName = document.getElementById('widgetService').value;
+
+            if(fName === "" || lName === "" || phone === "") {
+                alert("Please fill in your Name and Phone Number.");
+                return;
+            }
+
+            const fullName = fName + " " + lName;
+            const dateObj = new Date(selectedDateStr);
+            const finalDateString = dateObj.toLocaleDateString() + " at " + selectedTimeStr;
+
+            // Construct WhatsApp message
+            let message = "Hello Daily Fadin, I'd like to confirm my appointment.%0a%0a" +
+                          "✂️ *Service:* " + serviceName + "%0a" +
+                          "📅 *Date:* " + finalDateString + "%0a%0a" +
+                          "👤 *Client Details:*%0a" +
+                          "Name: " + fullName + "%0a" +
+                          "Phone: " + phone;
+            if(notes !== "") { message += "%0a📝 *Notes:* " + notes; }
+
+            // Open WhatsApp
+            window.open("https://wa.me/5978535907?text=" + message, '_blank').focus();
+        }
+    </script>
+
+</body>
+</html>
